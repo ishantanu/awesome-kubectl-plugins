@@ -1,0 +1,42 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: belay
+spec:
+  version: v0.3.0
+  homepage: https://github.com/andronaft/kube-belay
+  shortDescription: Hold an AI agent's cluster writes for your yes
+  description: |
+    kube-belay is a local proxy between an AI coding agent and the
+    Kubernetes API server. Reads pass; every write is dry-run on the API
+    server, explained in plain words (pods that stop, data that is
+    destroyed, traffic that moves), and held until you press a key in the
+    terminal that runs `kubectl belay serve`. It is a seat belt, not a
+    security boundary: an agent that runs as your OS user can find other
+    credentials on your machine.
+  caveats: |
+    kube-belay runs on your machine as a local proxy; nothing is installed
+    in the cluster. It is a seat belt for cooperative agents, not a
+    security boundary: an agent that runs as your OS user can find other
+    credentials on your machine and go around it. v0.3.0 is a pre-release.
+  platforms:
+    - selector:
+        matchLabels: {os: linux, arch: amd64}
+      uri: https://github.com/andronaft/kube-belay/releases/download/v0.3.0/kube-belay_0.3.0_linux_amd64.tar.gz
+      sha256: "21fbca291d2eb35d3dad0e1db24f830ec5e22d5b86ac2c63c9539a5a620c1b7c"
+      bin: kube-belay
+    - selector:
+        matchLabels: {os: linux, arch: arm64}
+      uri: https://github.com/andronaft/kube-belay/releases/download/v0.3.0/kube-belay_0.3.0_linux_arm64.tar.gz
+      sha256: "6b75a088bb24b88a0b9c51353ac228e21930f846d01840b21b9533b9a16d7c10"
+      bin: kube-belay
+    - selector:
+        matchLabels: {os: darwin, arch: amd64}
+      uri: https://github.com/andronaft/kube-belay/releases/download/v0.3.0/kube-belay_0.3.0_darwin_amd64.tar.gz
+      sha256: "86ba9d4d70b4220284406a0c00261d19baa0e5776ebe2609fb1909259dc32cf8"
+      bin: kube-belay
+    - selector:
+        matchLabels: {os: darwin, arch: arm64}
+      uri: https://github.com/andronaft/kube-belay/releases/download/v0.3.0/kube-belay_0.3.0_darwin_arm64.tar.gz
+      sha256: "e0b243a6eafc5a224ace377c13b0bda6a1dd37a530f7bef2097103c316997d47"
+      bin: kube-belay
