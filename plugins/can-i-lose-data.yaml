@@ -1,0 +1,61 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: can-i-lose-data
+spec:
+  version: v0.6.0
+  homepage: https://github.com/mochiwright/can-i-lose-data
+  shortDescription: Find PVCs a credential can destroy beyond recovery
+  description: |
+    Takes a ServiceAccount and reports every PersistentVolumeClaim it can make
+    unrecoverable, with a proof path. It joins RBAC (including the identities
+    the account can become: other ServiceAccounts, impersonation, tokens, bind
+    and escalate) with PV reclaim policies, VolumeSnapshots and Velero
+    backups. It is read-only and never acts as the account it analyses.
+  caveats: |
+    The identity that runs the plugin needs read access to RBAC objects, PVs,
+    PVCs, pods, workloads, snapshots and Velero objects. A ClusterRole with
+    exactly these permissions is in deploy/scanner-rbac.yaml in the repository.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_linux_amd64.tar.gz
+    sha256: 08402002a32d822a04bc3eaa3b01dd71d144250e781347389c2d82112261fb47
+    bin: can-i-lose-data
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_linux_arm64.tar.gz
+    sha256: a145cebd4ab0af99a62e3fe37b1cd2eaf5b54316d44783742e0de75987ff328f
+    bin: can-i-lose-data
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_darwin_amd64.tar.gz
+    sha256: 8b2f7495e3fe24e603832ea929d44a2ae0c94708d23a9e842b2700e6addcc67b
+    bin: can-i-lose-data
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_darwin_arm64.tar.gz
+    sha256: bb684bcf696663deb739e159f587d813124794a6f98a8e42981d7be1feab9d7f
+    bin: can-i-lose-data
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_windows_amd64.zip
+    sha256: 07ac938cac91fb4d26334cc9371f8880e973fdaf9f76d80b24cd42728a66e767
+    bin: can-i-lose-data.exe
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/mochiwright/can-i-lose-data/releases/download/v0.6.0/can-i-lose-data_v0.6.0_windows_arm64.zip
+    sha256: 3b8cc3f8ed0469840693008252d0a4ac3eea415ea3485c90c2ccf3dc13d191f7
+    bin: can-i-lose-data.exe
