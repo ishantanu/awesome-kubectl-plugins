@@ -1,0 +1,59 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: whatis
+spec:
+  version: v0.19.0
+  homepage: https://github.com/Cole-Godfrey/whatis.nvim#in-kubectl
+  shortDescription: Find what's wrong in a cluster and why
+  description: |
+    Finds everything that's wrong in a namespace or cluster and says why in plain
+    words: pods that crash or wait, images that can't be pulled, failed probes and
+    jobs, volumes, quotas, services that lead nowhere and more. It works without
+    AI and only reads what kubectl get and kubectl logs return.
+
+      kubectl whatis wrong -n shop
+
+    It also writes a note behind each line of other commands that needs one:
+
+      kubectl whatis get pods
+
+    And it explains a single word, number or message:
+
+      kubectl whatis CrashLoopBackOff
+  platforms:
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-darwin-amd64.tar.gz
+      sha256: 348652f69dea3ad90975a3dfbaf1426a9cfaac016e0c6c683278dcb2bea125eb
+      bin: kubectl-whatis
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-darwin-arm64.tar.gz
+      sha256: 9240390680d3bab51a19d6758347d50da333ddc8a155882fc381003f8c23a6a0
+      bin: kubectl-whatis
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-linux-amd64.tar.gz
+      sha256: 6095789e4e30c617b38f5a23c025eeb2697ad4cf331448f75c65eccf74c1f3ba
+      bin: kubectl-whatis
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-linux-arm64.tar.gz
+      sha256: a5586124f8d505f5f46e051dd87106bd3622811b23ec179586caf96cc4d49d86
+      bin: kubectl-whatis
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-windows-amd64.tar.gz
+      sha256: ee313d9fff59441611c6caae6bc6ec9e4253d7b582fda90eac2d51a4979e5f1e
+      bin: kubectl-whatis.exe
