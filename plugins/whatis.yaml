@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: whatis
 spec:
-  version: v0.19.0
+  version: v0.20.0
   homepage: https://github.com/Cole-Godfrey/whatis.nvim#in-kubectl
   shortDescription: Find what's wrong in a cluster and why
   description: |
@@ -26,34 +26,34 @@ spec:
         matchLabels:
           os: darwin
           arch: amd64
-      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-darwin-amd64.tar.gz
-      sha256: 348652f69dea3ad90975a3dfbaf1426a9cfaac016e0c6c683278dcb2bea125eb
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.20.0/kubectl-whatis-darwin-amd64.tar.gz
+      sha256: 72839ba3b0ae3a923ab0d879eae618dc92764b0bfa98312834a4c04cc8741b74
       bin: kubectl-whatis
     - selector:
         matchLabels:
           os: darwin
           arch: arm64
-      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-darwin-arm64.tar.gz
-      sha256: 9240390680d3bab51a19d6758347d50da333ddc8a155882fc381003f8c23a6a0
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.20.0/kubectl-whatis-darwin-arm64.tar.gz
+      sha256: 80ea30b6e288b5d36d23ff0880f12c17f431be7dcf9ec9b755357e71c7c4e328
       bin: kubectl-whatis
     - selector:
         matchLabels:
           os: linux
           arch: amd64
-      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-linux-amd64.tar.gz
-      sha256: 6095789e4e30c617b38f5a23c025eeb2697ad4cf331448f75c65eccf74c1f3ba
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.20.0/kubectl-whatis-linux-amd64.tar.gz
+      sha256: 0aa0dd8d4ac542e408aeeb3c8f2857f565e3a4a9add1339e607e832573077880
       bin: kubectl-whatis
     - selector:
         matchLabels:
           os: linux
           arch: arm64
-      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-linux-arm64.tar.gz
-      sha256: a5586124f8d505f5f46e051dd87106bd3622811b23ec179586caf96cc4d49d86
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.20.0/kubectl-whatis-linux-arm64.tar.gz
+      sha256: bd50d156fc10e508ab225bb6ad3ec1fa96b945145ae101645482cf58555a02f4
       bin: kubectl-whatis
     - selector:
         matchLabels:
           os: windows
           arch: amd64
-      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.19.0/kubectl-whatis-windows-amd64.tar.gz
-      sha256: ee313d9fff59441611c6caae6bc6ec9e4253d7b582fda90eac2d51a4979e5f1e
+      uri: https://github.com/Cole-Godfrey/whatis.nvim/releases/download/v0.20.0/kubectl-whatis-windows-amd64.tar.gz
+      sha256: 275823043c33eb19523dc69139378e5b2bd7c3de6766b75fcfcd33002daa2240
       bin: kubectl-whatis.exe
