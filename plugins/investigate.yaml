@@ -1,0 +1,64 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: investigate
+spec:
+  version: v1.1.0
+  homepage: https://github.com/GlediLami/kubetective
+  shortDescription: Find why a workload broke and what changed
+  description: |
+    Investigates a failing pod, deployment or namespace and ranks the possible
+    causes. It reads pod state, events, logs and owners, and optionally
+    Prometheus, Loki, Flux, Argo CD and a Git checkout of the manifests. Every
+    point of the score is printed next to the fact behind it, and a failure can
+    be linked to the commit that came right before it. The verdict comes from
+    fixed rules, not from an AI model. Investigating is read-only.
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_darwin_amd64.tar.gz
+    sha256: 045ca29271902c56b1c9faaaa7e376b326fcb28dc2b113f945339a41f1da9c00
+    files:
+    - from: kubectl-investigate
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-investigate
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_darwin_arm64.tar.gz
+    sha256: c7ef2e22e119f8ce737bbf2c7ea81bb6d0be0a1087680cc81f672b9cdc45d5a6
+    files:
+    - from: kubectl-investigate
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-investigate
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_linux_amd64.tar.gz
+    sha256: 75b622e1f397bec2efc87618aae73bb52b29a7344df45a6108874bf9a1083b41
+    files:
+    - from: kubectl-investigate
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-investigate
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_linux_arm64.tar.gz
+    sha256: 3ecf4302985b8bf7e295bef72c04271deba680d01408d36f7d0006e1f261b6e1
+    files:
+    - from: kubectl-investigate
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-investigate
