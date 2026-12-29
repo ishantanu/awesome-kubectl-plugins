@@ -1,9 +1,9 @@
 apiVersion: krew.googlecontainertools.github.com/v1alpha2
 kind: Plugin
 metadata:
-  name: investigate
+  name: kubetective
 spec:
-  version: v1.1.0
+  version: v1.5.0
   homepage: https://github.com/GlediLami/kubetective
   shortDescription: Find why a workload broke and what changed
   description: |
@@ -18,47 +18,47 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_darwin_amd64.tar.gz
-    sha256: 045ca29271902c56b1c9faaaa7e376b326fcb28dc2b113f945339a41f1da9c00
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.5.0/kubetective_1.5.0_darwin_amd64.tar.gz
+    sha256: c3f971832c6fee4b08b2659036d1f9f23d4b8e5d61fb8fc643c28638d6c17afb
     files:
-    - from: kubectl-investigate
+    - from: kubetective
       to: .
     - from: LICENSE
       to: .
-    bin: kubectl-investigate
+    bin: kubetective
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_darwin_arm64.tar.gz
-    sha256: c7ef2e22e119f8ce737bbf2c7ea81bb6d0be0a1087680cc81f672b9cdc45d5a6
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.5.0/kubetective_1.5.0_darwin_arm64.tar.gz
+    sha256: f9a9d09392a1aeebdda7f3566047b34c8ebc9f02338654ed8f8a4bb48a92c7c6
     files:
-    - from: kubectl-investigate
+    - from: kubetective
       to: .
     - from: LICENSE
       to: .
-    bin: kubectl-investigate
+    bin: kubetective
   - selector:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_linux_amd64.tar.gz
-    sha256: 75b622e1f397bec2efc87618aae73bb52b29a7344df45a6108874bf9a1083b41
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.5.0/kubetective_1.5.0_linux_amd64.tar.gz
+    sha256: b633c32fbc89ed19c554c2263ea024e03ef861a7d687351cb4e35c2b0faa5eb6
     files:
-    - from: kubectl-investigate
+    - from: kubetective
       to: .
     - from: LICENSE
       to: .
-    bin: kubectl-investigate
+    bin: kubetective
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/GlediLami/kubetective/releases/download/v1.1.0/kubetective_1.1.0_linux_arm64.tar.gz
-    sha256: 3ecf4302985b8bf7e295bef72c04271deba680d01408d36f7d0006e1f261b6e1
+    uri: https://github.com/GlediLami/kubetective/releases/download/v1.5.0/kubetective_1.5.0_linux_arm64.tar.gz
+    sha256: c32bc05cdd586ccc405fdf492d164245466deb10c7a05cffa86c1b98c64af03a
     files:
-    - from: kubectl-investigate
+    - from: kubetective
       to: .
     - from: LICENSE
       to: .
-    bin: kubectl-investigate
+    bin: kubetective
