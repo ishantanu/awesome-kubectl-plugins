@@ -1,0 +1,95 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: broadcast
+spec:
+  version: v0.1.3
+  homepage: https://github.com/kumarprabhashanand/pod-broadcast
+  shortDescription: Send an HTTP request to every ready pod
+  description: |
+    Sends one HTTP request to every ready pod of a Service, workload or label
+    selector, and shows each pod's result with an exit code for scripts.
+
+    A request to a Service normally goes to only one pod, which isn't enough
+    when every pod has to get it. The plugin also has built-in shortcuts for
+    common Spring Boot tasks, like clearing caches and changing log levels.
+
+    Requests go through the API server's pod proxy with your own credentials,
+    so nothing has to be installed in the cluster.
+  caveats: |
+    This plugin needs the pods/proxy permission in the target namespace, with
+    the verb that matches each HTTP method. Details:
+    https://github.com/kumarprabhashanand/pod-broadcast/blob/main/docs/rbac.md
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_linux_amd64.tar.gz
+    sha256: fed66ac00957f8ed9d93326229a14f3974b4067dc396596985a3343650c7babc
+    bin: kubectl-broadcast
+    files:
+    - from: kubectl-broadcast
+      to: .
+    - from: LICENSE
+      to: .
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_linux_arm64.tar.gz
+    sha256: 73aefbb29fb053c381b6e5aa3eb99d1487d30c94d93c870bee294ae0fde0270a
+    bin: kubectl-broadcast
+    files:
+    - from: kubectl-broadcast
+      to: .
+    - from: LICENSE
+      to: .
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_darwin_amd64.tar.gz
+    sha256: 47f7c300440fe6ed4becf0c42cd53c22f0c25d142c0b65285b5bd0fd66c7b61a
+    bin: kubectl-broadcast
+    files:
+    - from: kubectl-broadcast
+      to: .
+    - from: LICENSE
+      to: .
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_darwin_arm64.tar.gz
+    sha256: 0ce89db377310baa71021829e6df940b500b70931dda77a9fc112c15cce33226
+    bin: kubectl-broadcast
+    files:
+    - from: kubectl-broadcast
+      to: .
+    - from: LICENSE
+      to: .
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_windows_amd64.zip
+    sha256: 503f755142284812518d7d50fff3301d0da432ad30a9a222edf91d008fddff8c
+    bin: kubectl-broadcast.exe
+    files:
+    - from: kubectl-broadcast.exe
+      to: .
+    - from: LICENSE
+      to: .
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/kumarprabhashanand/pod-broadcast/releases/download/v0.1.3/kubectl-broadcast_v0.1.3_windows_arm64.zip
+    sha256: 9f9fd9bbd5f2d0cc5c186473f7d3556403a5442a63687467053bcff8402a0db7
+    bin: kubectl-broadcast.exe
+    files:
+    - from: kubectl-broadcast.exe
+      to: .
+    - from: LICENSE
+      to: .
